@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.onnx
+*.engine
+*.mp4
+*.avi
+*.log

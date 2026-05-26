@@ -1,0 +1,7 @@
+# U2P uses Python 3.8/aarch64. Newer Ultralytics releases pull polars,
+# which may fall back to source builds on U2P and fail during build deps.
+ultralytics==8.0.196
+
+# Keep the versions already known to work in the U2P image when present.
+opencv-python==4.6.0.66
+numpy==1.23.5

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>U2P 关键词录音</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">U2P · S3 Microphone</p>
+            <h1>语音关键词检测</h1>
+          </div>
+          <div id="stateBadge" class="badge idle">待启动</div>
+        </div>
+
+        <div class="keyword">你好小爱</div>
+        <p id="statusText" class="status">点击启用监听后，U2P 后端会使用 S3 tinycap 监听。</p>
+        <p id="transcriptText" class="status secondary">识别文本：暂无</p>
+
+        <div class="controls">
+          <button id="startBtn" type="button">启用监听</button>
+          <button id="manualBtn" type="button">手动触发录音</button>
+          <button id="debugWakeBtn" type="button" disabled>调试唤醒</button>
+          <button id="stopBtn" type="button" disabled>停止</button>
+        </div>
+
+        <section class="playback">
+          <div class="playbackHead">
+            <h2>最近一次录音</h2>
+            <span id="recordMeta">暂无</span>
+          </div>
+          <div class="playbackActions">
+            <button id="pagePlayBtn" type="button" disabled>页面播放</button>
+            <button id="speakerPlayBtn" type="button" disabled>扬声器播放</button>
+          </div>
+          <audio id="audioPlayer" controls></audio>
+        </section>
+
+        <section class="log">
+          <h2>事件</h2>
+          <div id="logList"></div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

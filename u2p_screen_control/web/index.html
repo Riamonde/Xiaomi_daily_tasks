@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>U2P 智能家居控制台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Xiaomi AIoT · U2P Screen Panel</p>
+        <h1>智能家居控制台</h1>
+        <p class="sub">控制风扇、RGB 灯、窗帘。适合直接在 U2P 外接屏幕浏览器中运行。</p>
+      </div>
+      <div id="modeBadge" class="badge">连接中...</div>
+    </header>
+
+    <section class="grid">
+      <article class="card fan-card">
+        <div class="card-head">
+          <div>
+            <h2>风扇</h2>
+            <p>开关与转速</p>
+          </div>
+          <label class="switch">
+            <input id="fanOn" type="checkbox" />
+            <span></span>
+          </label>
+        </div>
+        <div class="value"><span id="fanSpeedText">50</span><small>%</small></div>
+        <input id="fanSpeed" class="range" type="range" min="0" max="100" value="50" />
+        <div class="quick">
+          <button data-fan="30">微风</button>
+          <button data-fan="60">舒适</button>
+          <button data-fan="100">强劲</button>
+        </div>
+      </article>
+
+      <article class="card light-card">
+        <div class="card-head">
+          <div>
+            <h2>灯光</h2>
+            <p>开关、颜色、亮度</p>
+          </div>
+          <label class="switch">
+            <input id="lightOn" type="checkbox" />
+            <span></span>
+          </label>
+        </div>
+        <div class="color-row">
+          <input id="lightColor" type="color" value="#ffffff" />
+          <div id="lightPreview" class="preview"></div>
+        </div>
+        <div class="value"><span id="brightnessText">80</span><small>%</small></div>
+        <input id="brightness" class="range" type="range" min="0" max="100" value="80" />
+        <div class="quick colors">
+          <button data-color="#ffffff">白</button>
+          <button data-color="#ff8a00">暖</button>
+          <button data-color="#00c2ff">青</button>
+          <button data-color="#8b5cff">紫</button>
+        </div>
+      </article>
+
+      <article class="card curtain-card">
+        <div class="card-head">
+          <div>
+            <h2>窗帘</h2>
+            <p>开关与开度</p>
+          </div>
+          <label class="switch">
+            <input id="curtainOpen" type="checkbox" />
+            <span></span>
+          </label>
+        </div>
+        <div class="curtain-visual">
+          <div id="curtainLeft" class="curtain left"></div>
+          <div id="curtainRight" class="curtain right"></div>
+          <div class="window-light"></div>
+        </div>
+        <div class="value"><span id="curtainText">0</span><small>%</small></div>
+        <input id="curtainPosition" class="range" type="range" min="0" max="100" value="0" />
+        <div class="quick">
+          <button data-curtain="0">关闭</button>
+          <button data-curtain="50">半开</button>
+          <button data-curtain="100">全开</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="status card">
+      <h2>状态</h2>
+      <pre id="statusText">等待状态...</pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
